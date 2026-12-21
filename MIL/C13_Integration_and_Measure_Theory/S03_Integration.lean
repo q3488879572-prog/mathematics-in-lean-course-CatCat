@@ -1,5 +1,6 @@
 module
 public import MIL.Common
+public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Convolution
 public import Mathlib.MeasureTheory.Function.Jacobian

@@ -209,7 +209,7 @@ example : (⋃ p ∈ primes, { x | p ^ 2 ∣ x }) = { x | ∃ p ∈ primes, p ^ 
 
 example : (⋂ p ∈ primes, { x | ¬p ∣ x }) ⊆ { x | x = 1 } := by
   intro x
-  contrapose!
+  contrapose
   simp
   apply Nat.exists_prime_and_dvd
 

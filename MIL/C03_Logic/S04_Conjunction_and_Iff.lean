@@ -17,13 +17,13 @@ example {x y : ℝ} (h₀ : x ≤ y) (h₁ : ¬y ≤ x) : x ≤ y ∧ x ≠ y :=
 
 example {x y : ℝ} (h₀ : x ≤ y) (h₁ : ¬y ≤ x) : x ≤ y ∧ x ≠ y :=
   have h : x ≠ y := by
-    contrapose! h₁
+    contrapose h₁
     rw [h₁]
   ⟨h₀, h⟩
 
 example {x y : ℝ} (h : x ≤ y ∧ x ≠ y) : ¬y ≤ x := by
   rcases h with ⟨h₀, h₁⟩
-  contrapose! h₁
+  contrapose h₁
   exact le_antisymm h₀ h₁
 
 example {x y : ℝ} : x ≤ y ∧ x ≠ y → ¬y ≤ x := by
@@ -35,25 +35,25 @@ example {x y : ℝ} : x ≤ y ∧ x ≠ y → ¬y ≤ x :=
 
 example {x y : ℝ} (h : x ≤ y ∧ x ≠ y) : ¬y ≤ x := by
   have ⟨h₀, h₁⟩ := h
-  contrapose! h₁
+  contrapose h₁
   exact le_antisymm h₀ h₁
 
 example {x y : ℝ} (h : x ≤ y ∧ x ≠ y) : ¬y ≤ x := by
   cases h
   case intro h₀ h₁ =>
-    contrapose! h₁
+    contrapose h₁
     exact le_antisymm h₀ h₁
 
 example {x y : ℝ} (h : x ≤ y ∧ x ≠ y) : ¬y ≤ x := by
   cases h
   next h₀ h₁ =>
-    contrapose! h₁
+    contrapose h₁
     exact le_antisymm h₀ h₁
 
 example {x y : ℝ} (h : x ≤ y ∧ x ≠ y) : ¬y ≤ x := by
   match h with
     | ⟨h₀, h₁⟩ =>
-        contrapose! h₁
+        contrapose h₁
         exact le_antisymm h₀ h₁
 
 example {x y : ℝ} (h : x ≤ y ∧ x ≠ y) : ¬y ≤ x := by
@@ -93,10 +93,10 @@ example {x y : ℝ} : x ≤ y ∧ x ≠ y → x ≤ y ∧ ¬y ≤ x := by
 
 example {x y : ℝ} (h : x ≤ y) : ¬y ≤ x ↔ x ≠ y := by
   constructor
-  · contrapose!
+  · contrapose
     rintro rfl
     rfl
-  contrapose!
+  contrapose
   exact le_antisymm h
 
 example {x y : ℝ} (h : x ≤ y) : ¬y ≤ x ↔ x ≠ y :=

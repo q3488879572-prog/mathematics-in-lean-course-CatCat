@@ -1,5 +1,6 @@
 module
 public import MIL.Common
+public import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv

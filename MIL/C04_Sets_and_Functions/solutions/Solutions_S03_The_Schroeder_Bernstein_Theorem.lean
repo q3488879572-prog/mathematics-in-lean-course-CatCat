@@ -24,7 +24,7 @@ def sbFun (x : α) : β :=
 
 theorem sb_right_inv {x : α} (hx : x ∉ sbSet f g) : g (invFun g x) = x := by
   have : x ∈ g '' univ := by
-    contrapose! hx
+    contrapose hx
     rw [sbSet, mem_iUnion]
     use 0
     rw [sbAux, mem_sdiff]
